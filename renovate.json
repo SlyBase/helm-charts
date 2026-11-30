@@ -17,6 +17,9 @@
         "custom.regex"
     ],
     "pinDigests": true,
+    "suppressNotifications": [
+        "dependencyLookupWarnings"
+    ],
     "vulnerabilityAlerts": {
         "enabled": true,
         "labels": ["vulnerability"],
