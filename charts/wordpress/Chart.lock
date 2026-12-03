@@ -4,12 +4,12 @@ dependencies:
   version: 0.14.14
 - name: redis
   repository: oci://registry-1.docker.io/cloudpirates
-  version: 0.42.0
+  version: 0.42.1
 - name: valkey
   repository: oci://registry-1.docker.io/cloudpirates
   version: 0.26.1
 - name: mariadb
   repository: oci://registry-1.docker.io/cloudpirates
   version: 0.17.3
-digest: sha256:e4526b0e88dff77604669fc5efe74a77f0ad53a6e8a3b19aa9c823076cd5541e
-generated: "2026-12-03T06:41:34.585252407Z"
+digest: sha256:40f96e9a24d4a4fdbf0e81e9f82cef4b5f7b0c9ad0b44ba6ac5ae13199c6d37e
+generated: "2026-12-03T06:43:45.681040774Z"
