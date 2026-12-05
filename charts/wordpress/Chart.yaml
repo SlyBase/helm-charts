@@ -56,7 +56,7 @@ annotations:
     - name: memcached
       image: docker.io/memcached:1.6.46
     - name: redis
-      image: docker.io/redis:8.12.0-trixie
+      image: docker.io/redis:8.12.1-trixie
     - name: valkey
       image: docker.io/valkey/valkey:9.2.1-trixie
 dependencies:
