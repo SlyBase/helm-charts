@@ -48,7 +48,7 @@ annotations:
     - name: redis
       image: docker.io/redis:8.12.2-trixie
     - name: valkey
-      image: docker.io/valkey/valkey:9.2.1-trixie
+      image: docker.io/valkey/valkey:9.2.2-trixie
 dependencies:
   - condition: memcached.enabled
     name: memcached
