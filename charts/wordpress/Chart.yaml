@@ -4,7 +4,7 @@ description: >-
   Using the official WordPress image. This chart provides automation for
   installation, user management, plugin installation, and metrics.
 type: application
-version: 5.8.5
+version: 5.8.6
 appVersion: 7.0.1
 icon: >-
   https://raw.githubusercontent.com/slydlake/helm-charts/refs/heads/main/charts/wordpress/app.png
@@ -30,15 +30,10 @@ annotations:
       email: sly.dlake@gmail.com
   artifacthub.io/changes: |
     - kind: fixed
-      description: "deps: update docker.io/memcached docker tag to v1.6.46"
+      description: "deps: update mariadb docker tag to v0.18.0"
       links:
         - name: GitHub
-          url: https://github.com/SlyBase/helm-charts/commit/f0548f2f93f52535f95809b0a9f75c05e12c85ae
-    - kind: fixed
-      description: "deps: update docker.io/redis docker tag to v8.12.1"
-      links:
-        - name: GitHub
-          url: https://github.com/SlyBase/helm-charts/commit/fef02ecca78693df774440df55b402f3d1374bda
+          url: https://github.com/SlyBase/helm-charts/commit/89813b4f0a3e9bb3e08db45ec85fb924092e550c
   artifacthub.io/images: |
     - name: wordpress
       image: docker.io/wordpress:7.2.0-php8.3-apache
