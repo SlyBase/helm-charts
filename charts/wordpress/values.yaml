@@ -25,7 +25,7 @@ image:
   ## @param image.repository string WordPress container image repository
   repository: wordpress
   ## @param image.tag string Image tag (default is the chart appVersion)
-  tag: "7.2.0-php8.3-apache@sha256:0b650d28cda86f1ec9fbc724980942cc4cbf4880c891c054107887c919ad222d"
+  tag: "7.2.0-php8.3-apache@sha256:4970ecc8fd82e1372e52efe925e438ab9dbe53059778a1607954802c07cf4b5b"
   ## @param image.pullPolicy string Image pull policy
   pullPolicy: IfNotPresent
 
