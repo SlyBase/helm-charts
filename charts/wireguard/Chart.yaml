@@ -26,10 +26,10 @@ annotations:
       email: sly.dlake@gmail.com
   artifacthub.io/changes: |
     - kind: fixed
-      description: "deps: update docker.io/linuxserver/wireguard docker tag to v1.0.20260223-r0-ls132"
+      description: "deps: update docker.io/linuxserver/wireguard docker tag to v1.0.20260223-r0-ls133"
       links:
         - name: GitHub
-          url: https://github.com/SlyBase/helm-charts/commit/0415e76562cdb434442e71f2f1ca15d3af7e3f43
+          url: https://github.com/SlyBase/helm-charts/commit/6e543d35159e7dd03341a8c3196acb0849fe2d01
   artifacthub.io/containsSecurityUpdates: false
   artifacthub.io/images: |
     - name: wireguard
