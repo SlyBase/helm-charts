@@ -10,7 +10,7 @@ image:
   ## @param image.pullPolicy string Pull policy for the container image
   pullPolicy: IfNotPresent
   # Overrides the image tag whose default is the chart appVersion.
-  tag: "1.0.20260223-r0-ls132@sha256:46c207bbe7dfaec357eba677f9a636df0f0619a692323a88ba077f803328235c"
+  tag: "1.0.20260223-r0-ls133@sha256:cec2e8d6ea0502079f8f175e5bfe07f4d89511cd036a3536fe2a5e3d117df4cb"
 
 ## @param imagePullSecrets list Secrets for pulling images from a private repository
 imagePullSecrets: []
