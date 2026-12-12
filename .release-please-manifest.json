@@ -1,5 +1,5 @@
 {
-  "charts/wordpress": "5.8.7",
+  "charts/wordpress": "5.8.8",
   "charts/wireguard": "2.0.17",
   "charts/wg-easy": "1.3.0"
 }

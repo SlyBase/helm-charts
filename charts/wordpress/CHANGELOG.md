@@ -2,6 +2,15 @@
 
 All notable changes to this chart are documented here.
 
+## [5.8.8](https://github.com/SlyBase/helm-charts/compare/wordpress-v5.8.7...wordpress-v5.8.8) (2026-12-12)
+
+
+### Bug Fixes
+
+* **deps:** update memcached docker tag to v0.14.15 ([#956](https://github.com/SlyBase/helm-charts/issues/956)) ([fc59038](https://github.com/SlyBase/helm-charts/commit/fc590387b6e255e67cb0e763e055794cc82e62fb))
+* **deps:** update redis docker tag to v0.42.3 ([#957](https://github.com/SlyBase/helm-charts/issues/957)) ([b979c6c](https://github.com/SlyBase/helm-charts/commit/b979c6cda0eaf9b5016f23398da5e8f02f4239e3))
+* **deps:** update valkey docker tag to v0.26.3 ([#958](https://github.com/SlyBase/helm-charts/issues/958)) ([ecee62a](https://github.com/SlyBase/helm-charts/commit/ecee62a1e6aebad5f308cd4441a8cfcfaa63887a))
+
 ## [5.8.7](https://github.com/SlyBase/helm-charts/compare/wordpress-v5.8.6...wordpress-v5.8.7) (2026-12-09)
 
 
