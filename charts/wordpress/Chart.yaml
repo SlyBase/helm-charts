@@ -30,20 +30,20 @@ annotations:
       email: sly.dlake@gmail.com
   artifacthub.io/changes: |
     - kind: fixed
-      description: "deps: update memcached docker tag to v0.14.15"
+      description: "deps: update mariadb docker tag to v0.18.1"
       links:
         - name: GitHub
-          url: https://github.com/SlyBase/helm-charts/commit/fc590387b6e255e67cb0e763e055794cc82e62fb
+          url: https://github.com/SlyBase/helm-charts/commit/80141acc453c85e499859fd697cfe0df4e06c58a
     - kind: fixed
-      description: "deps: update redis docker tag to v0.42.3"
+      description: "deps: update redis docker tag to v0.42.6"
       links:
         - name: GitHub
-          url: https://github.com/SlyBase/helm-charts/commit/b979c6cda0eaf9b5016f23398da5e8f02f4239e3
+          url: https://github.com/SlyBase/helm-charts/commit/8339f1242b3bb7b7d8789eced4c5507dbd6d183e
     - kind: fixed
-      description: "deps: update valkey docker tag to v0.26.3"
+      description: "deps: update valkey docker tag to v0.26.4"
       links:
         - name: GitHub
-          url: https://github.com/SlyBase/helm-charts/commit/ecee62a1e6aebad5f308cd4441a8cfcfaa63887a
+          url: https://github.com/SlyBase/helm-charts/commit/232e567afd1f4de28170616256fdad285f5e9074
   artifacthub.io/images: |
     - name: wordpress
       image: docker.io/wordpress:7.2.0-php8.3-apache
