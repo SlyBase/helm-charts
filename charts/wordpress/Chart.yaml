@@ -4,7 +4,7 @@ description: >-
   Using the official WordPress image. This chart provides automation for
   installation, user management, plugin installation, and metrics.
 type: application
-version: 5.8.9
+version: 5.8.10
 appVersion: 7.0.1
 icon: >-
   https://raw.githubusercontent.com/slydlake/helm-charts/refs/heads/main/charts/wordpress/app.png
@@ -30,20 +30,15 @@ annotations:
       email: sly.dlake@gmail.com
   artifacthub.io/changes: |
     - kind: fixed
-      description: "deps: update mariadb docker tag to v0.18.1"
+      description: "deps: update redis docker tag to v0.42.7"
       links:
         - name: GitHub
-          url: https://github.com/SlyBase/helm-charts/commit/80141acc453c85e499859fd697cfe0df4e06c58a
+          url: https://github.com/SlyBase/helm-charts/commit/d791c207a0306439a2f67071ac1f26bcde03b92d
     - kind: fixed
-      description: "deps: update redis docker tag to v0.42.6"
+      description: "deps: update valkey docker tag to v0.27.0"
       links:
         - name: GitHub
-          url: https://github.com/SlyBase/helm-charts/commit/8339f1242b3bb7b7d8789eced4c5507dbd6d183e
-    - kind: fixed
-      description: "deps: update valkey docker tag to v0.26.4"
-      links:
-        - name: GitHub
-          url: https://github.com/SlyBase/helm-charts/commit/232e567afd1f4de28170616256fdad285f5e9074
+          url: https://github.com/SlyBase/helm-charts/commit/6cdb70e97410dc5668f6cc39da01846b6a30a3ab
   artifacthub.io/images: |
     - name: wordpress
       image: docker.io/wordpress:7.2.0-php8.3-apache
