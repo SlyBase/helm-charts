@@ -1459,7 +1459,7 @@ memcached:
     ## @param memcached.image.repository string Memcached image repository
     repository: docker.io/memcached
     ## @param memcached.image.tag string Memcached image tag
-    tag: "1.6.47@sha256:ed98d8c6584b23781d512ca3917fca3ea2bb6727a2d0c8c5cccbae1205e642d0"
+    tag: "1.6.47@sha256:bea64a1872e8837d55614f1d00d70b03b94e9a262315228d54bcaa33978ed91b"
     ## @param memcached.image.pullPolicy string Memcached image pull policy
     pullPolicy: IfNotPresent
 
