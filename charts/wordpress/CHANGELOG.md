@@ -2,6 +2,13 @@
 
 All notable changes to this chart are documented here.
 
+## [5.8.11](https://github.com/SlyBase/helm-charts/compare/wordpress-v5.8.10...wordpress-v5.8.11) (2026-12-19)
+
+
+### Bug Fixes
+
+* **deps:** update redis docker tag to v0.42.8 ([#975](https://github.com/SlyBase/helm-charts/issues/975)) ([daae272](https://github.com/SlyBase/helm-charts/commit/daae2720276d8350500574eb7b79269872d6794f))
+
 ## [5.8.10](https://github.com/SlyBase/helm-charts/compare/wordpress-v5.8.9...wordpress-v5.8.10) (2026-12-16)
 
 
