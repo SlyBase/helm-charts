@@ -30,10 +30,15 @@ annotations:
       email: sly.dlake@gmail.com
   artifacthub.io/changes: |
     - kind: fixed
-      description: "deps: update redis docker tag to v0.42.8"
+      description: "deps: update redis docker tag to v0.42.10"
       links:
         - name: GitHub
-          url: https://github.com/SlyBase/helm-charts/commit/daae2720276d8350500574eb7b79269872d6794f
+          url: https://github.com/SlyBase/helm-charts/commit/8b166f2d872da0a3384ba64194b192f8f59a8523
+    - kind: fixed
+      description: "deps: update valkey docker tag to v0.27.1"
+      links:
+        - name: GitHub
+          url: https://github.com/SlyBase/helm-charts/commit/7041447b6fb90bf2d83298e3e0e09105425b6470
   artifacthub.io/images: |
     - name: wordpress
       image: docker.io/wordpress:7.2.0-php8.3-apache
