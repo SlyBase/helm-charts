@@ -78,60 +78,30 @@ jobs:
           PR: ${{ steps.pr.outputs.number }}
         run: |
           set -euo pipefail
-          skip() { echo "decision: SKIP — $1"; echo "merge=false" >> "$GITHUB_OUTPUT"; exit 0; }
-          # Only major bumps and prereleases stay open for a human to merge by hand;
-          # assign so that (unlike routine patch/minor automerges) this one notifies.
-          assign_for_manual_review() { gh pr edit "$PR" --add-assignee slydlake >/dev/null 2>&1 || true; }
-
-          meta=$(gh pr view "$PR" --json state,headRefName,isCrossRepository,title)
-          state=$(jq -r .state <<<"$meta")
+          # Gather the PR/head state, then let the gate script decide. The same
+          # script runs again right before the merge (re-check against the then
+          # current head) — see .github/scripts/release-please-automerge-gate.sh.
+          meta=$(gh pr view "$PR" --json state,headRefName,isCrossRepository)
           head_ref=$(jq -r .headRefName <<<"$meta")
-          cross=$(jq -r .isCrossRepository <<<"$meta")
-          title=$(jq -r .title <<<"$meta")
-
-          [ "$state" = "OPEN" ] || skip "PR is $state"
-          [ "$cross" != "true" ] || skip "cross-repository PR"
-          case "$head_ref" in
-            release-please--branches--main--components--*) ;;
-            *) skip "not a release-please branch ($head_ref)" ;;
-          esac
-
-          chart="${head_ref##*--components--}"
-          [ -f "charts/$chart/Chart.yaml" ] || skip "no chart at charts/$chart"
-
-          old=$(jq -r --arg c "charts/$chart" '.[$c] // empty' .release-please-manifest.json)
-          git fetch --quiet origin "$head_ref"
-          new=$(git show "FETCH_HEAD:.release-please-manifest.json" \
-                | jq -r --arg c "charts/$chart" '.[$c] // empty')
-          echo "chart=$chart  old=$old  new=$new  title=$title"
-
-          { [ -n "$old" ] && [ -n "$new" ]; } || skip "could not read versions"
-          [ "$old" != "$new" ] || skip "no version change"
-          case "$new" in *-*) assign_for_manual_review; skip "prerelease $new" ;; esac
-
-          # Patch + Minor auto-merge; a MAJOR bump stays manual.
-          if [ "${new%%.*}" != "${old%%.*}" ]; then
-            assign_for_manual_review
-            skip "major bump $old -> $new (manual review)"
+          # A gone head branch (merged PR, branch deleted) leaves the head vars
+          # empty; the gate skips on state/branch before it needs them.
+          if git fetch --quiet origin "$head_ref" 2>/dev/null; then
+            head_sha=$(git rev-parse FETCH_HEAD)
+            head_manifest=$(git show FETCH_HEAD:.release-please-manifest.json)
+          else
+            head_sha=''
+            head_manifest='{}'
           fi
-
-          # The artifacthub.io/changes annotation is derived from CHANGELOG.md by
-          # release-please.yml right after the PR is opened. Re-run that (idempotent)
-          # script against the PR's files: no diff => already synced => safe to merge.
-          # A diff means the sync push hasn't landed yet; bail and let the resulting
-          # 'synchronize' event re-run this workflow.
-          git checkout --quiet FETCH_HEAD -- "charts/$chart/Chart.yaml" "charts/$chart/CHANGELOG.md"
-          python3 .github/scripts/sync-artifacthub-changes.py --chart-dir "charts/$chart"
-          git diff --quiet -- "charts/$chart/Chart.yaml" \
-            || skip "artifacthub.io/changes not synced yet"
-
-          echo "decision: MERGE — $chart $old -> $new"
-          {
-            echo "merge=true"
-            echo "chart=$chart"
-            echo "version=$new"
-            echo "head_sha=$(git rev-parse FETCH_HEAD)"
-          } >> "$GITHUB_OUTPUT"
+          PR_STATE=$(jq -r .state <<<"$meta") \
+          PR_CROSS=$(jq -r .isCrossRepository <<<"$meta") \
+          PR_HEAD_REF="$head_ref" \
+          CI_REPO_ROOT="$GITHUB_WORKSPACE" \
+          CI_MANIFEST=$(cat .release-please-manifest.json) \
+          CI_HEAD_MANIFEST="$head_manifest" \
+          CI_HEAD_SHA="$head_sha" \
+          CI_SYNC_SCRIPT="python3 .github/scripts/sync-artifacthub-changes.py" \
+          ON_MANUAL_REVIEW_CMD="gh pr edit $PR --add-assignee slydlake" \
+          bash .github/scripts/release-please-automerge-gate.sh
 
       - name: Wait for PR checks
         if: steps.gate.outputs.merge == 'true'
@@ -180,11 +150,43 @@ jobs:
         if: steps.gate.outputs.merge == 'true'
         env:
           GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PR: ${{ steps.pr.outputs.number }}
+          RECHECK_FILE: ${{ runner.temp }}/gate-recheck.txt
         run: |
           set -euo pipefail
           echo "Merging release PR #$PR: ${{ steps.gate.outputs.chart }} ${{ steps.gate.outputs.version }}"
-          # --match-head-commit pins the merge to the exact commit the gate validated;
-          # if the PR head advanced meanwhile (e.g. another dep landed), the merge is
-          # refused and the resulting 'synchronize' event re-runs this workflow.
-          gh pr merge "$PR" --squash --match-head-commit "${{ steps.gate.outputs.head_sha }}"
+          # Re-run the gate against the CURRENT head right before merging.
+          # release-please force-pushes the artifacthub annotation sync shortly
+          # after opening the PR; when that lands while checks are pending, the
+          # head the first gate saw is gone. --match-head-commit then pins a
+          # stale commit and GitHub refuses the merge ("Head branch was
+          # modified") — and with the PR-event trigger unavailable, nothing
+          # re-triggers the merge (2026-12-22: wordpress 5.8.13 stalled this
+          # way). Re-validating here keeps the merge pinned to a head that
+          # passed the gate seconds ago. If the gate no longer passes (version
+          # changed, sync regressed), fail loudly; the next retrigger
+          # re-evaluates from scratch.
+          meta=$(gh pr view "$PR" --json state,headRefName,isCrossRepository)
+          head_ref=$(jq -r .headRefName <<<"$meta")
+          git fetch --quiet origin "$head_ref"
+          head_sha=$(git rev-parse FETCH_HEAD)
+          head_manifest=$(git show FETCH_HEAD:.release-please-manifest.json)
+          GATE_OUTPUT_FILE="$RECHECK_FILE" \
+          PR_STATE=$(jq -r .state <<<"$meta") \
+          PR_CROSS=$(jq -r .isCrossRepository <<<"$meta") \
+          PR_HEAD_REF="$head_ref" \
+          CI_REPO_ROOT="$GITHUB_WORKSPACE" \
+          CI_MANIFEST=$(cat .release-please-manifest.json) \
+          CI_HEAD_MANIFEST="$head_manifest" \
+          CI_HEAD_SHA="$head_sha" \
+          CI_SYNC_SCRIPT="python3 .github/scripts/sync-artifacthub-changes.py" \
+          bash .github/scripts/release-please-automerge-gate.sh
+          recheck_merge=$(grep '^merge=' "$RECHECK_FILE" | tail -1 | cut -d= -f2-)
+          recheck_sha=$(grep '^head_sha=' "$RECHECK_FILE" | tail -1 | cut -d= -f2-)
+          if [ "$recheck_merge" != "true" ]; then
+            echo "::error::gate no longer passes on the current head ($head_sha); not merging"
+            cat "$RECHECK_FILE" || true
+            exit 1
+          fi
+          gh pr merge "$PR" --squash --match-head-commit "$recheck_sha"
