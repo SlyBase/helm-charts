@@ -2,6 +2,13 @@
 
 All notable changes to this chart are documented here.
 
+## [2.0.20](https://github.com/SlyBase/helm-charts/compare/wireguard-v2.0.19...wireguard-v2.0.20) (2026-12-31)
+
+
+### Bug Fixes
+
+* **deps:** update docker.io/linuxserver/wireguard docker tag to v1.0.20260223-r0-ls136 ([#1000](https://github.com/SlyBase/helm-charts/issues/1000)) ([437b33e](https://github.com/SlyBase/helm-charts/commit/437b33e8ef3e880dcf51497ef5277b1f2d8bded8))
+
 ## [2.0.19](https://github.com/SlyBase/helm-charts/compare/wireguard-v2.0.18...wireguard-v2.0.19) (2026-12-24)
 
 
