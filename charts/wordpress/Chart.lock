@@ -7,9 +7,9 @@ dependencies:
   version: 0.42.16
 - name: valkey
   repository: oci://registry-1.docker.io/cloudpirates
-  version: 0.28.2
+  version: 0.28.4
 - name: mariadb
   repository: oci://registry-1.docker.io/cloudpirates
   version: 0.18.1
-digest: sha256:7d04c6f10ed7180bf3904d0081eb378b2f412f2d18f727df78e933fbdebc3571
-generated: "2026-12-31T14:10:02.775683229Z"
+digest: sha256:2cf3c2a337e060b297d03a0a1eb6425d9b8f1d00effa22d20a72eb4d1011dec0
+generated: "2026-12-31T14:12:09.179863077Z"
